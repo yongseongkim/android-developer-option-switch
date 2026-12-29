@@ -118,11 +118,13 @@ class OptionsActivity : Activity() {
             }
 
             val checkBox = CheckBox(this).apply {
-                // 동적으로 생성해 id 가 없으므로 뷰 상태 저장을 끄고 SharedPreferences 로 복원한다.
+                // 동적으로 생성한 체크박스에는 고유 뷰 ID가 없으므로 뷰 상태 저장을 끄고
+                // Selection(SharedPreferences)에서 선택 상태를 복원한다.
                 isSaveEnabled = false
                 text = getString(option.titleRes())
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
                 isChecked = option in selected
+                // 체크박스를 바꿔도 시스템 설정은 즉시 쓰지 않고 다음 타일 탭에 반영한다.
                 setOnCheckedChangeListener { _, isChecked ->
                     Selection.setSelected(this@OptionsActivity, option, isChecked)
                 }

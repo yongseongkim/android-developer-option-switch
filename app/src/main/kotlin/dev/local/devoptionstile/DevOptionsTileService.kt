@@ -47,7 +47,7 @@ class DevOptionsTileService : TileService() {
             updateTile()
             return
         }
-        // 잠긴 상태에서 타인이 USB 디버깅을 켜지 못하도록 잠금 해제 후 전환한다.
+        // 잠긴 기기에서 타인이 USB 디버깅을 켜지 못하도록 잠금 해제 후 전환한다.
         if (isLocked) {
             unlockAndRun { toggle() }
         } else {
@@ -68,7 +68,8 @@ class DevOptionsTileService : TileService() {
                 Settings.Global.putString(contentResolver, key, value)
             }
         } catch (_: SecurityException) {
-            // 실행 직전 권한이 회수된 경우 상태를 권한 필요로 갱신한다.
+            // 평소에는 앞선 hasPermission() 확인을 통과하지만, 직전에 권한이 회수된 경우
+            // 크래시 대신 타일을 '권한 필요' 상태로 갱신한다.
         }
         updateTile()
     }
