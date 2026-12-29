@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">개발자 옵션</string>
+    <string name="tile_label">개발자 옵션</string>
+    <string name="tile_state_on">켜짐</string>
+    <string name="tile_state_off">꺼짐</string>
+    <string name="tile_state_no_permission">권한 필요</string>
+
+    <string name="options_guide">타일을 켜고 끌 때 함께 바꿀 항목을 고르세요. 고르지 않은 항목은 그대로 둡니다.</string>
+    <string name="options_no_permission">권한이 없어 타일이 동작하지 않습니다. PC에 연결해 install.sh를 다시 실행하세요.</string>
+
+    <string name="option_usb_debugging_title">USB 디버깅</string>
+    <string name="option_usb_debugging_desc">고르지 않으면 타일을 꺼도 USB 디버깅은 켜진 채로 남을 수 있습니다.</string>
+
+    <string name="option_wireless_debugging_title">무선 디버깅</string>
+    <string name="option_wireless_debugging_desc">허용한 Wi-Fi에 연결되어 있을 때만 켜집니다.</string>
+
+    <string name="option_stay_awake_title">충전 중 화면 켜짐 유지</string>
+    <string name="option_stay_awake_desc">충전하는 동안 화면이 꺼지지 않습니다.</string>
+
+    <string name="option_no_animations_title">애니메이션 끄기</string>
+    <string name="option_no_animations_desc">타일을 켜면 애니메이션을 없애고, 끄면 1배로 되돌립니다.</string>
+</resources>
