@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">개발자 옵션</string>
+    <string name="app_name">개발자옵션 스위치</string>
     <string name="tile_label">개발자 옵션</string>
     <string name="tile_state_on">켜짐</string>
     <string name="tile_state_off">꺼짐</string>
