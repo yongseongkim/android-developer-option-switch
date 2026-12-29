@@ -8,10 +8,12 @@ import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.util.TypedValue
+import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
 import android.widget.CheckBox
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -40,10 +42,9 @@ class OptionsActivity : Activity() {
             setPadding(hPad, vPad, hPad, vPad)
         }
 
-        val titleView = TextView(this).apply {
-            text = getString(R.string.app_name)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 24f)
-            setTypeface(typeface, Typeface.BOLD)
+        val headerRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -51,7 +52,28 @@ class OptionsActivity : Activity() {
                 bottomMargin = dp(10)
             }
         }
-        container.addView(titleView)
+
+        val logoView = ImageView(this).apply {
+            setImageResource(R.drawable.ic_brand_logo)
+            contentDescription = null
+            layoutParams = LinearLayout.LayoutParams(dp(36), dp(25)).apply {
+                marginEnd = dp(10)
+            }
+        }
+        headerRow.addView(logoView)
+
+        val titleView = TextView(this).apply {
+            text = getString(R.string.app_name)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f)
+            setTypeface(typeface, Typeface.BOLD)
+            layoutParams = LinearLayout.LayoutParams(
+                0,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                1f,
+            )
+        }
+        headerRow.addView(titleView)
+        container.addView(headerRow)
 
         val guideView = TextView(this).apply {
             text = getString(R.string.options_guide)
